@@ -1,9 +1,9 @@
 import { Button } from '@/components';
 import { BsArrowDown, BsArrowUp } from 'react-icons/bs';
 import CipherModal from '../Cipher/Cipher';
-import { ButtonsContainer } from '../modal.styles';
 import PasswordModal from '../Password/Password';
-import { ActionsProps } from './actions.interface';
+
+import type { ActionsProps } from './actions.interface';
 
 export default function Actions({
   type,
@@ -13,25 +13,33 @@ export default function Actions({
   doPlaintext,
   doPassword,
 }: Readonly<ActionsProps>) {
+  const spacedButtons = `flex gap-2
+  min-[376px]:max-[512px]:justify-between 
+  max-[375px]:flex-col 
+  max-[375px]:items-center
+        max-[375px]:w-full`;
+
   switch (type) {
     case 'converter':
     case 'encoder':
       return (
-        <ButtonsContainer>
+        <div className={spacedButtons}>
           <Button onClick={doTransform} label="Encode">
+            Encode
             <BsArrowDown size={24} />
           </Button>
           <Button onClick={doPlaintext} label="Decode">
+            Decode
             <BsArrowUp size={24} />
           </Button>
-        </ButtonsContainer>
+        </div>
       );
 
     case 'hashing':
       return (
-        <ButtonsContainer>
-          <Button onClick={doTransform} label="Create Hash" />
-        </ButtonsContainer>
+        <div className={spacedButtons}>
+          <Button onClick={doTransform}>Create Hash</Button>
+        </div>
       );
 
     case 'cipher':
@@ -46,11 +54,12 @@ export default function Actions({
 
       if (kind === 'oneWay') {
         return (
-          <ButtonsContainer>
-            <Button onClick={doTransform} label="Transform">
+          <div className={spacedButtons}>
+            <Button onClick={doTransform}>
+              Transform
               <BsArrowDown size={24} />
             </Button>
-          </ButtonsContainer>
+          </div>
         );
       }
 

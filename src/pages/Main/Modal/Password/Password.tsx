@@ -5,8 +5,6 @@ import { Button, Checkbox, Input } from '@/components';
 import type { PasswordActionProps } from '../Actions/actions.interface';
 import type { CheckboxName } from '../modal.interface';
 
-import { ButtonsContainer, ModalContent } from '../modal.styles';
-
 const initialOptions = {
   lowercase: true,
   uppercase: true,
@@ -36,7 +34,7 @@ export default function PasswordModal({
 
   return (
     <>
-      <ModalContent>
+      <div className="my-2">
         <Input
           label="Password Length:"
           type="number"
@@ -54,13 +52,16 @@ export default function PasswordModal({
             </Checkbox>
           ))}
         </div>
-      </ModalContent>
-      <ButtonsContainer>
-        <Button
-          onClick={() => doPassword(passLength, checkBoxes)}
-          label="Create Password"
-        />
-      </ButtonsContainer>
+      </div>
+      <div
+        className="flex justify-start gap-2
+      min-[376px]:max-[512px]:justify-between
+      max-[375px]:flex-col max-[375px]:items-center max-[375px]:w-full"
+      >
+        <Button onClick={() => doPassword(passLength, checkBoxes)}>
+          Create Password
+        </Button>
+      </div>
     </>
   );
 }
