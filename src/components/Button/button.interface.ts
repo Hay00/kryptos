@@ -1,6 +1,5 @@
-export interface ButtonProps {
-  label: string;
-  children?: React.ReactNode;
-  type?: 'primary' | 'cancel';
-  onClick: () => void;
+import type { ButtonHTMLAttributes } from 'react';
+
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: 'primary' | 'secondary' | 'cancel';
 }

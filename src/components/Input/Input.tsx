@@ -1,5 +1,4 @@
-import { InputComponent, InputContainer, InputLabel } from './input-styles';
-import { InputProps } from './input.interface';
+import type { InputProps } from './input.interface';
 
 export default function Input({
   label,
@@ -9,16 +8,24 @@ export default function Input({
   value,
   onChange,
 }: Readonly<InputProps>) {
+  const sizeClassName =
+    size === 'large' ? 'max-[512px]:w-full' : 'max-[512px]:w-auto';
   return (
-    <InputContainer>
-      {!!label && <InputLabel>{label}</InputLabel>}
-      <InputComponent
+    <div className="flex min-[513px]:flex-row min-[513px]:items-center max-[512px]:flex-col">
+      {!!label && (
+        <label className="text-white min-[513px]:mr-2 max-[512px]:mb-2">
+          {label}
+        </label>
+      )}
+      <input
+        className={`text-sm rounded bg-[#d3d3d3] p-1.5 focus-visible:shadow-[0_0_0_3px_#63a4ff]
+        max-[375px]:w-full 
+        ${sizeClassName}`}
         type={type}
         value={value}
-        size={size}
         placeholder={placeholder}
         onChange={onChange}
       />
-    </InputContainer>
+    </div>
   );
 }
