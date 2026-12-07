@@ -24,11 +24,11 @@ export default function Actions({
     case 'encoder':
       return (
         <div className={spacedButtons}>
-          <Button onClick={doTransform} label="Encode">
+          <Button onClick={() => doTransform}>
             Encode
             <BsArrowDown size={24} />
           </Button>
-          <Button onClick={doPlaintext} label="Decode">
+          <Button onClick={() => doPlaintext}>
             Decode
             <BsArrowUp size={24} />
           </Button>
@@ -38,24 +38,29 @@ export default function Actions({
     case 'hashing':
       return (
         <div className={spacedButtons}>
-          <Button onClick={doTransform}>Create Hash</Button>
+          <Button onClick={() => doTransform}>Create Hash</Button>
         </div>
       );
 
     case 'cipher':
       return (
-        <CipherModal doTransform={doTransform} doPlaintext={doPlaintext} />
+        <CipherModal
+          doTransform={() => doTransform}
+          doPlaintext={() => doPlaintext}
+        />
       );
 
     case 'misc':
       if (kind === 'password') {
-        return <PasswordModal doPassword={doPassword} options={options} />;
+        return (
+          <PasswordModal doPassword={() => doPassword} options={options} />
+        );
       }
 
       if (kind === 'oneWay') {
         return (
           <div className={spacedButtons}>
-            <Button onClick={doTransform}>
+            <Button onClick={() => doTransform}>
               Transform
               <BsArrowDown size={24} />
             </Button>
