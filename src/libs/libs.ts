@@ -127,7 +127,7 @@ export default class Libs {
    * @throws {Error} if `id` or `type` is falsy, or if the combination is invalid.
    */
   static getInstance(id: ContentId, type: ContentType): Libs {
-    //
+    // Default instance
     if (id === 'none' || type === 'none') {
       return new Libs(id, type);
     }
