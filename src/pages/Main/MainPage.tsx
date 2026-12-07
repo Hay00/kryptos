@@ -29,7 +29,7 @@ export default function MainPage() {
   }, []);
 
   return (
-    <div>
+    <div className='bg-background'>
       <ModalSection>
         <ul>
           {rawPageContents.map((section) => (
