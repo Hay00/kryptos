@@ -1,12 +1,11 @@
 import { useCallback, useState } from 'react';
 
 import { Frame, ItemButton } from '@/components';
-import { type Content, rawPageContents, ContentType } from '@/data';
 
 import Modal from './Modal/Modal';
 
-import { ModalSection } from './main-page.styles';
-import { ModalContent } from './Modal/modal.interface';
+import { type Content, rawPageContents, ContentType } from '@/data';
+import type { ModalContent } from './Modal/modal.interface';
 
 const DEFAULT_MODAL_STATE: ModalContent = {
   id: 'none',
@@ -29,8 +28,8 @@ export default function MainPage() {
   }, []);
 
   return (
-    <div className='bg-background'>
-      <ModalSection>
+    <div className="bg-background">
+      <div className="m-auto min-[512px]:max-w-92 lg:max-w-230 min-[2000px]:max-w-[1840px] max-[511px]:my-0 max-[511px]:mx-3">
         <ul>
           {rawPageContents.map((section) => (
             <li key={section.title}>
@@ -47,7 +46,7 @@ export default function MainPage() {
             </li>
           ))}
         </ul>
-      </ModalSection>
+      </div>
       <Modal isOpen={modal.show} item={modal} onClose={handleClose} />
     </div>
   );
