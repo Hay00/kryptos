@@ -1,1 +1,76 @@
 @import 'tailwindcss';
+
+@theme {
+  /* --- Semantic Mappings --- */
+  --color-background: #212121;
+  --color-foreground: #ffffff;
+
+  --color-primary: #0a84ff;
+  --color-primary-foreground: #ffffff;
+
+  --color-muted: #2c2c2e;
+  --color-muted-foreground: #98989e;
+
+  --color-destructive: #ff453a;
+  --color-destructive-foreground: #ffffff;
+
+  /* --- Border Radius --- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* --- Typography  --- */
+  --font-family-sans: 'Source Sans Pro', sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+
+  /* --- Spacing (Extends the default 1=4px) --- */
+  --spacing-18: 4.5rem; /* If you had custom spacers */
+
+  /* Labels & Text */
+  --label: #ffffff;
+  --secondary-label: #98989e;
+  --tertiary-label: #636366;
+  --quaternary-label: #3a3a3c;
+
+  /* Backgrounds */
+  --system-background: #1c1c1e;
+  --secondary-system-background: #2c2c2e;
+  --tertiary-system-background: #3a3a3c;
+
+  /* Grouped Backgrounds */
+  --system-grouped-background: #1c1c1e;
+  --secondary-system-grouped-background: #2c2c2e;
+  --tertiary-system-grouped-background: #3a3a3c;
+
+  /* Fill Colors */
+  --system-fill: #787880;
+  --secondary-system-fill: #636366;
+  --tertiary-system-fill: #48484a;
+  --quaternary-system-fill: #38383a;
+
+  /* Separators */
+  --separator: #3a3a3c;
+  --opaque-separator: #545458; /* with ~0.6 alpha, solid fallback */
+
+  /* System Accent Colors (macOS standard palette) */
+  --system-red: #ff453a;
+  --system-orange: #ff9f0a;
+  --system-yellow: #ffd60a;
+  --system-green: #32d74b;
+  --system-teal: #64d2ff;
+  --system-blue: #0a84ff;
+  --system-indigo: #5e5ce6;
+  --system-purple: #bf5af2;
+  --system-pink: #ff375f;
+
+  /* System Grays (Gradient scale) */
+  --system-gray: #8e8e93;
+  --system-gray-2: #636366;
+  --system-gray-3: #48484a;
+  --system-gray-4: #3a3a3c;
+  --system-gray-5: #2c2c2e;
+  --system-gray-6: #1c1c1e;
+}
