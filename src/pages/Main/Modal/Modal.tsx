@@ -1,19 +1,24 @@
 import { useCallback } from 'react';
 
-import { Button } from '@/components';
+import ReactModal from 'react-modal';
+
+import { Button, TextArea } from '@/components';
 import { useTextTransform } from '@/hooks/useTextTransform';
+
 import Actions from './Actions/Actions';
 
 import type { ModalProps } from './modal.interface';
 
-import {
-  CancelButtonContainer,
-  Content,
-  ModalContent,
-  ModalTitle,
-  TextArea,
-  Title,
-} from './modal.styles';
+const contentClassName = [
+  'flex flex-col',
+  'h-auto',
+  'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
+  'w-4/5',
+  'min-[512px]:w-[512px]',
+  'lg:w-[960px]',
+].join(' ');
+
+ReactModal.setAppElement('#root');
 
 export default function Modal({ isOpen, item, onClose }: Readonly<ModalProps>) {
   const { id, type, kind, title, options } = item;
@@ -36,16 +41,28 @@ export default function Modal({ isOpen, item, onClose }: Readonly<ModalProps>) {
   }, [clearTextValues, onClose]);
 
   return (
-    <Content isOpen={isOpen} onRequestClose={handleClose}>
-      <ModalTitle>{title}</ModalTitle>
+    <ReactModal
+      isOpen={isOpen}
+      onRequestClose={handleClose}
+      className={contentClassName}
+      style={{
+        overlay: { backgroundColor: '#00000088' },
+        content: {
+          position: 'fixed',
+          background: '#212121',
+          border: '1px solid rgba(255, 255, 255, 0.12)',
+          borderRadius: '4px',
+          padding: '16px',
+        },
+      }}
+    >
+      <h1 className="text-4xl my-3 mx-auto text-white">{title}</h1>
       {inputRequired && (
-        <ModalContent>
-          <Title>Plain Text</Title>
-          <TextArea
-            value={plaintext}
-            onChange={(e) => setPlaintext(e.target.value)}
-          />
-        </ModalContent>
+        <TextArea
+          title="Plain Text"
+          value={plaintext}
+          onChange={(e) => setPlaintext(e.target.value)}
+        />
       )}
 
       <Actions
@@ -57,17 +74,17 @@ export default function Modal({ isOpen, item, onClose }: Readonly<ModalProps>) {
         doPassword={doPassword}
       />
 
-      <ModalContent>
-        <Title>Transformed Text</Title>
-        <TextArea
-          value={transformedText}
-          onChange={(e) => setTransformedText(e.target.value)}
-        />
-      </ModalContent>
+      <TextArea
+        title="Transformed Text"
+        value={transformedText}
+        onChange={(e) => setTransformedText(e.target.value)}
+      />
 
-      <CancelButtonContainer>
-        <Button type="cancel" onClick={handleClose} label="Close" />
-      </CancelButtonContainer>
-    </Content>
+      <div className="flex justify-end sm-justify-stretch">
+        <Button variant="cancel" onClick={handleClose}>
+          Close
+        </Button>
+      </div>
+    </ReactModal>
   );
 }
